@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Potato Health Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 40px; }
+        img { max-width: 300px; margin-top: 20px; }
+        table { margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <h1>Potato Health Detection</h1>
+    <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <select name="model_type">
+            <option value="production">Production</option>
+            <option value="beta">Beta</option>
+        </select>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if image %}
+        <h2>Uploaded Image</h2>
+        <img src="{{ image }}" alt="Uploaded Image">
+    {% endif %}
+
+    {% if result %}
+        <h2>Predictions</h2>
+        {% if result.error %}
+            <p style="color:red">{{ result.error }}</p>
+        {% else %}
+        <table>
+            <tr>
+                <th>Class</th>
+                <th>Confidence</th>
+            </tr>
+            {% for item in result %}
+            <tr>
+                <td>{{ item.class }}</td>
+                <td>{{ "%.2f"|format(item.confidence*100) }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
